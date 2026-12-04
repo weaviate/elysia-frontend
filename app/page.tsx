@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useContext } from "react";
+import { redirect } from "next/navigation";
 
 import { RouterContext } from "./components/contexts/RouterContext";
 import ChatPage from "./pages/ChatPage";
@@ -15,6 +16,7 @@ import { ToastContext } from "./components/contexts/ToastContext";
 import ConfirmationModal from "./components/dialog/ConfirmationModal";
 
 export default function Home() {
+  redirect("https://github.com/weaviate/elysia");
   const { currentPage } = useContext(RouterContext);
   const { isConfirmModalOpen } = useContext(ToastContext);
   return (
