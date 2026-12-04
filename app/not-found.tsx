@@ -1,5 +1,5 @@
-import { redirectToGitHub } from "./redirect";
+import { redirect } from "next/navigation";
 
 export default function NotFound() {
-  redirectToGitHub();
+  redirect("https://github.com/weaviate/elysia");
 }
