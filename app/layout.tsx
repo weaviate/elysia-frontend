@@ -1,23 +1,8 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import "./globals.css";
 import { Manrope, Space_Grotesk } from "next/font/google";
-import { SessionProvider } from "./components/contexts/SessionContext";
-import SidebarComponent from "./components/navigation/SidebarComponent";
-import { CollectionProvider } from "./components/contexts/CollectionContext";
-import { ConversationProvider } from "./components/contexts/ConversationContext";
-import { SocketProvider } from "./components/contexts/SocketContext";
-import { EvaluationProvider } from "./components/contexts/EvaluationContext";
-import StartDialog from "./components/dialog/StartDialog";
-import { ToastProvider } from "./components/contexts/ToastContext";
 
-import { Toaster } from "@/components/ui/toaster";
-
-import { GoogleAnalytics } from "@next/third-parties/google";
-
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { RouterProvider } from "./components/contexts/RouterContext";
-import { ProcessingProvider } from "./components/contexts/ProcessingContext";
+const REDIRECT_URL = "https://github.com/weaviate/elysia";
 
 const space_grotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -45,42 +30,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_G_KEY || ""} />
+      <head>
+        <meta httpEquiv="refresh" content={`0; url=${REDIRECT_URL}`} />
+        <link rel="canonical" href={REDIRECT_URL} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.location.replace(${JSON.stringify(REDIRECT_URL)});`,
+          }}
+        />
+      </head>
       <body
-        className={`bg-background h-screen w-screen overflow-hidden ${space_grotesk.variable} ${manrope.variable} font-text antialiased flex`}
+        className={`bg-background h-screen w-screen overflow-hidden ${space_grotesk.variable} ${manrope.variable} font-text antialiased flex items-center justify-center`}
       >
-        <Suspense fallback={<div>Loading...</div>}>
-          <ToastProvider>
-            <RouterProvider>
-              <SessionProvider>
-                <CollectionProvider>
-                  <ConversationProvider>
-                    <SocketProvider>
-                      <EvaluationProvider>
-                        <ProcessingProvider>
-                          <SidebarProvider>
-                            <SidebarComponent />
-                            <main className="flex flex-1 min-w-0 flex-col md:flex-row w-full gap-2 md:gap-6 items-start justify-start p-2 md:p-6 overflow-hidden">
-                              {/* <img
-                              referrerPolicy="no-referrer-when-downgrade"
-                              className="absolute bottom-0 right-0"
-                              src="https://pixel.weaviate.cloud/a.png?x-pxid=32943cfc-5ae4-4f43-9f12-0c057a0b0df9"
-                            /> */}
-                              <SidebarTrigger className="lg:hidden flex text-secondary hover:text-primary hover:bg-foreground_alt z-50" />
-                              <StartDialog />
-                              {children}
-                            </main>
-                          </SidebarProvider>
-                        </ProcessingProvider>
-                        <Toaster />
-                      </EvaluationProvider>
-                    </SocketProvider>
-                  </ConversationProvider>
-                </CollectionProvider>
-              </SessionProvider>
-            </RouterProvider>
-          </ToastProvider>
-        </Suspense>
+        {children}
       </body>
     </html>
   );
